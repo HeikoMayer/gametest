@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #102731;
+  color: #f2f1e4;
+}
+
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0, #244651, #102731 65%); }
+button { font: inherit; cursor: pointer; }
+.shell { max-width: 1030px; margin: auto; padding: 28px 30px 18px; }
+.topbar { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+.eyebrow { color: #a7c7bb; font-size: 10px; font-weight: 800; letter-spacing: .2em; margin: 0 0 8px; }
+h1 { font-size: 27px; letter-spacing: -.05em; margin: 0; line-height: 1; }
+h1 span, footer span { color: #f3c778; }
+.topbar-note, footer { font-size: 10px; letter-spacing: .16em; font-weight: 800; color: #8ca9a2; }
+.game-layout { display: grid; grid-template-columns: minmax(0, 480px) minmax(240px, 1fr); gap: 48px; align-items: center; justify-content: center; }
+.game-frame { position: relative; overflow: hidden; border: 1px solid #6f9183; border-radius: 12px; box-shadow: 0 20px 60px #06182080; background: #739c7c; }
+canvas { width: 100%; height: auto; display: block; touch-action: none; }
+.hud { position: absolute; inset: 20px 22px auto; display: flex; justify-content: space-between; pointer-events: none; text-shadow: 0 1px 5px #1a342e; }
+.hud div { display: grid; gap: 2px; }
+.hud span { font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.hud strong { font-size: 22px; letter-spacing: .04em; }
+.hud-right { text-align: right; }
+.hud-right strong { color: #ffd18b; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: #122f2eb3; }
+.overlay[hidden] { display: none; }
+.overlay-card { max-width: 320px; text-align: center; }
+.overlay h2 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.06em; line-height: 1; margin: 10px 0 14px; }
+.overlay p:not(.eyebrow) { color: #e0e9dc; line-height: 1.6; font-size: 14px; }
+.primary-button, .bomb-button { background: #f5c779; border: 0; border-radius: 6px; color: #203d35; font-weight: 850; }
+.primary-button { padding: 14px 20px; margin-top: 12px; min-width: 180px; }
+.primary-button span { margin-left: 20px; }
+.instructions h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.04; letter-spacing: -.06em; margin: 14px 0; }
+.instructions > p:not(.eyebrow) { color: #b6c9bf; line-height: 1.65; font-size: 14px; max-width: 330px; }
+.instruction-row { display: flex; gap: 15px; align-items: center; margin: 24px 0; }
+.instruction-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border: 1px solid #54766e; border-radius: 8px; color: #f3c778; font-size: 20px; }
+.instruction-row strong, .instruction-row small { display: block; }
+.instruction-row strong { font-size: 13px; }
+.instruction-row small { color: #a4bbb0; font-size: 12px; margin-top: 4px; line-height: 1.4; }
+.secondary-button { color: #f2f1e4; border: 1px solid #6f9183; background: transparent; padding: 10px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.instructions .motion-status { font-size: 12px !important; margin-top: 8px; }
+.mobile-controls { display: none; }
+footer { margin-top: 25px; text-align: center; }
+footer span { padding: 0 8px; }
+button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .shell { max-width: 520px; padding: 14px 14px 20px; }
+  .topbar { margin-bottom: 12px; }
+  .topbar-note { font-size: 8px; }
+  .game-layout { display: flex; flex-direction: column; gap: 12px; }
+  .game-frame { width: min(100%, calc((100dvh - 155px) * 2 / 3)); }
+  .instructions { width: 100%; }
+  .instructions h2 { font-size: 30px; }
+  .instruction-row { margin: 15px 0; }
+  .mobile-controls { display: flex; justify-content: center; }
+  .bomb-button { padding: 13px 36px; touch-action: manipulation; }
+  .bomb-button span { margin-left: 8px; font-size: 12px; letter-spacing: .1em; }
+  footer { margin-top: 20px; }
+}
