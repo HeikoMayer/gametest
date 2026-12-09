@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122a36">
+  <title>Sky Patrol</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">A LITTLE ARCADE FLIGHT</p>
+        <h1>Sky Patrol <span>✦</span></h1>
+      </div>
+      <div class="topbar-note">DODGE. DROP. SURVIVE.</div>
+    </header>
+
+    <section class="game-layout" aria-label="Sky Patrol game">
+      <div class="game-frame">
+        <canvas id="game" width="480" height="720" aria-label="Game field"></canvas>
+        <div class="hud" aria-live="polite">
+          <div><span>SCORE</span><strong id="score">0</strong></div>
+          <div class="hud-right"><span>ARMOR</span><strong id="lives">♥ ♥ ♥</strong></div>
+        </div>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <p class="eyebrow" id="overlay-kicker">READY FOR TAKEOFF?</p>
+            <h2 id="overlay-title">The sky is yours.</h2>
+            <p id="overlay-copy">Enemy guns are waiting below. Keep moving and give them something to worry about.</p>
+            <button class="primary-button" id="start" type="button">Start flying <span>→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-controls">
+        <button id="bomb" class="bomb-button" type="button" aria-label="Drop a bomb">✹ <span>DROP BOMB</span></button>
+      </div>
+
+      <aside class="instructions">
+        <p class="eyebrow">FLIGHT MANUAL / 01</p>
+        <h2>Stay above<br>the trouble.</h2>
+        <p>Fly over enemy guns and drop bombs before their shots find you. How long can you last?</p>
+        <div class="instruction-row"><span class="instruction-icon">↗</span><div><strong>Move your plane</strong><small>Arrow keys on desktop. Tilt or drag on mobile.</small></div></div>
+        <div class="instruction-row"><span class="instruction-icon">✹</span><div><strong>Drop a bomb</strong><small>Press space or use the bomb button.</small></div></div>
+        <div class="instruction-row"><span class="instruction-icon">♥</span><div><strong>Keep flying</strong><small>You have three hits. Make them count.</small></div></div>
+        <button id="motion" class="secondary-button" type="button">Enable tilt controls</button>
+        <p class="motion-status" id="motion-status" role="status">On mobile, enable tilt or drag the plane to steer.</p>
+      </aside>
+    </section>
+
+    <footer>MADE FOR THE OPEN SKY <span>✦</span> GOOD LUCK, PILOT</footer>
+  </main>
+</body>
+</html>
