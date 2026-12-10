@@ -29,7 +29,7 @@ canvas { width: 100%; height: auto; display: block; touch-action: none; }
 .overlay-card { max-width: 320px; text-align: center; }
 .overlay h2 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.06em; line-height: 1; margin: 10px 0 14px; }
 .overlay p:not(.eyebrow) { color: #e0e9dc; line-height: 1.6; font-size: 14px; }
-.primary-button, .bomb-button { background: #f5c779; border: 0; border-radius: 6px; color: #203d35; font-weight: 850; }
+.primary-button, .fire-button { background: #f5c779; border: 0; border-radius: 6px; color: #203d35; font-weight: 850; }
 .primary-button { padding: 14px 20px; margin-top: 12px; min-width: 180px; }
 .primary-button span { margin-left: 20px; }
 .instructions h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.04; letter-spacing: -.06em; margin: 14px 0; }
@@ -56,7 +56,7 @@ button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
   .instructions h2 { font-size: 30px; }
   .instruction-row { margin: 15px 0; }
   .mobile-controls { display: flex; justify-content: center; }
-  .bomb-button { padding: 13px 36px; touch-action: manipulation; }
-  .bomb-button span { margin-left: 8px; font-size: 12px; letter-spacing: .1em; }
+  .fire-button { padding: 13px 36px; touch-action: manipulation; }
+  .fire-button span { margin-left: 8px; font-size: 12px; letter-spacing: .1em; }
   footer { margin-top: 20px; }
 }
