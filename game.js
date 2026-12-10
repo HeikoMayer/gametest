@@ -13,14 +13,14 @@ const keys = new Set();
 const plane = { x: W / 2, y: H - 130, lives: 3, invulnerable: 0 };
 let guns = [];
 let shots = [];
-let bombs = [];
+let bullets = [];
 let explosions = [];
 let score = 0;
 let running = false;
 let lastTime = 0;
 let scroll = 0;
 let spawnTimer = 0;
-let bombCooldown = 0;
+let fireCooldown = 0;
 let tilt = null;
 let tiltOrigin = null;
 
@@ -31,12 +31,12 @@ function reset() {
   plane.invulnerable = 0;
   guns = [];
   shots = [];
-  bombs = [];
+  bullets = [];
   explosions = [];
   score = 0;
   scroll = 0;
   spawnTimer = 0.6;
-  bombCooldown = 0;
+  fireCooldown = 0;
   keys.clear();
   tiltOrigin = null;
   tilt = null;
@@ -56,10 +56,10 @@ function start() {
   requestAnimationFrame(frame);
 }
 
-function dropBomb() {
-  if (!running || bombCooldown > 0) return;
-  bombs.push({ x: plane.x, y: plane.y + 22 });
-  bombCooldown = 0.35;
+function fireGun() {
+  if (!running || fireCooldown > 0) return;
+  bullets.push({ x: plane.x, y: plane.y - 36 });
+  fireCooldown = 0.35;
 }
 
 function clamp(value, min, max) {
@@ -69,7 +69,7 @@ function clamp(value, min, max) {
 function update(dt) {
   scroll += 85 * dt;
   plane.invulnerable = Math.max(0, plane.invulnerable - dt);
-  bombCooldown = Math.max(0, bombCooldown - dt);
+  fireCooldown = Math.max(0, fireCooldown - dt);
   let dx = (keys.has("ArrowRight") ? 1 : 0) - (keys.has("ArrowLeft") ? 1 : 0);
   let dy = (keys.has("ArrowDown") ? 1 : 0) - (keys.has("ArrowUp") ? 1 : 0);
   if (tilt) {
@@ -104,12 +104,12 @@ function update(dt) {
       if (plane.lives <= 0) endGame();
     }
   }
-  for (const bomb of bombs) {
-    bomb.y += 250 * dt;
+  for (const bullet of bullets) {
+    bullet.y -= 500 * dt;
     for (const gun of guns) {
-      if (!gun.hit && Math.hypot(bomb.x - gun.x, bomb.y - gun.y) < 26) {
+      if (!gun.hit && Math.hypot(bullet.x - gun.x, bullet.y - gun.y) < 26) {
         gun.hit = true;
-        bomb.hit = true;
+        bullet.hit = true;
         explosions.push({ x: gun.x, y: gun.y, life: 0.4 });
         score += 100;
         updateHud();
@@ -123,7 +123,7 @@ function update(dt) {
   }
   guns = guns.filter(gun => !gun.hit && gun.y < H + 30);
   shots = shots.filter(shot => !shot.hit && shot.x > -10 && shot.x < W + 10 && shot.y > -10 && shot.y < H + 10);
-  bombs = bombs.filter(bomb => !bomb.hit && bomb.y < H + 20);
+  bullets = bullets.filter(bullet => !bullet.hit && bullet.y > -20);
   explosions = explosions.filter(explosion => explosion.life > 0);
 }
 
@@ -185,11 +185,9 @@ function draw() {
     ctx.arc(shot.x, shot.y, 5, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.fillStyle = "#263b38";
-  for (const bomb of bombs) {
-    ctx.beginPath();
-    ctx.ellipse(bomb.x, bomb.y, 5, 9, 0, 0, Math.PI * 2);
-    ctx.fill();
+  ctx.fillStyle = "#fff2b0";
+  for (const bullet of bullets) {
+    ctx.fillRect(bullet.x - 2, bullet.y - 7, 4, 14);
   }
   for (const explosion of explosions) {
     ctx.fillStyle = explosion.life > 0.2 ? "#f8d583" : "#e78550";
@@ -204,6 +202,8 @@ function draw() {
     ctx.beginPath();
     ctx.ellipse(6, 9, 25, 25, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = "#273c34";
+    ctx.fillRect(-3, -37, 6, 16);
     ctx.fillStyle = "#eee9ce";
     ctx.beginPath();
     ctx.moveTo(0, -31);
@@ -240,12 +240,12 @@ function frame(time) {
 }
 
 startButton.addEventListener("click", start);
-document.getElementById("bomb").addEventListener("click", dropBomb);
+document.getElementById("fire").addEventListener("click", fireGun);
 window.addEventListener("keydown", event => {
   if (event.key.startsWith("Arrow") || event.code === "Space") {
     event.preventDefault();
     keys.add(event.key);
-    if (event.code === "Space" && !event.repeat) dropBomb();
+    if (event.code === "Space" && !event.repeat) fireGun();
   }
 });
 window.addEventListener("keyup", event => keys.delete(event.key));
